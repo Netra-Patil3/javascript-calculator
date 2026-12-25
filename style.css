@@ -16,8 +16,8 @@ body{
 }
 
 .calculater{
-    width: 85rem;
-    height: 40rem;
+    width: 99vw;
+    height: 99dvh;
     background-color: #18181b;
     display: grid;
     grid-template-columns: repeat(4,1fr);
@@ -123,8 +123,6 @@ body{
 
 @media (max-width: 720px) {
     .calculater{
-        height: 43.3rem;
-        width: 25rem;
         grid-template-rows: 2fr repeat(4,1fr);
     }
     .ans{
