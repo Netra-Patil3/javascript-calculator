@@ -123,11 +123,12 @@ body{
 
 @media (max-width: 720px) {
     .calculater{
-        height: 57rem;
+        height: 43.3rem;
         width: 25rem;
-        grid-template-rows: 1.5fr repeat(4,1fr);
+        grid-template-rows: 2fr repeat(4,1fr);
     }
     .ans{
         width: 96.5%;
+        align-items: end;
     }
 }
