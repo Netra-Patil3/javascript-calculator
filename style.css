@@ -1,11 +1,24 @@
 *{
     padding: 0;margin: 0;
 }
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container{
+    width: 100vw;
+    height: 100vh;
+    background-color: rgb(30, 8, 82);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
 .calculater{
-    width: 250px;
-    height: 300px;
-    background-color: gray;
+    width: 85rem;
+    height: 40rem;
+    background-color: #18181b;
     display: grid;
     grid-template-columns: repeat(4,1fr);
     grid-template-rows: repeat(5,1fr);
@@ -14,25 +27,71 @@
 }
 
 .b{
+    width: 99.5%;
+    height: 98%;
+    border-radius: 10px;
     text-align: center;
     align-self: center;
-    padding: 21px;
+    background-color: #27272a;
+    color: #fafafa;
     border: 1px solid black;
+    font-size: 35px;
+    transition: background-color 0.15s ease, transform 0.1s ease;
 }
-p{
-    font-size: 20px;
+.b:hover {
+  background-color: #3f3f46;
+}
+.b:active {
+  transform: scale(0.97); /* Subtle press-down effect */
+}
+
+.o{
+    background-color: #f59e0b; /* Vibrant amber */
+    color: #18181b;
+    font-weight: 600;
+}
+.o:hover {
+  background-color: #fbbf24;
+}
+
+.CE {
+  background-color: #3f3f46;
+  color: #f87171; /* Soft coral red */
+  font-weight: 600;
+}
+
+/* Equals Button (=) */
+.o_eql {
+    width: 99.5%;
+    height: 98%;
+    border-radius: 10px;
+    text-align: center;
+    align-self: center;
+    border: 1px solid black;
+    font-size: 35px;
+    background-color: #10b981; /* Crisp emerald green */
+    color: #09090b;
+    font-weight: 600;
+}
+
+.o_eql:hover {
+  background-color: #34d399;
 }
 
 .ans{
+    width: 99.5%;
+    height: 98%;
+    border-radius: 10px;
     grid-column: 1/5;
     border: 1px solid black;
-    background-color: white;
+    background-color: #09090b;
+    color: #f4f4f5;
     display: flex;
     justify-content: end;
     align-items: center;
-}
-.ans p{
-    font-size: 30px;
+    place-self:center;
+    font-size: 50px;
+    padding-right: 10px;
 }
 
 /* Top Number Row (Row 2) */
@@ -56,9 +115,18 @@ p{
 /* Bottom Action Row (Row 5) */
 .CE { grid-row: 5/6; grid-column: 1/2; }
 .n0 { grid-row: 5/6; grid-column: 2/3; }
-.o_eql { grid-row: 5/6; grid-column: 3/4; text-align: center;
-    align-self: center;
-    padding: 21px;
-    border: 1px solid black;} /* Add this class to your '=' button */
+.o_eql { 
+    grid-row: 5/6;
+    grid-column: 3/4; 
+} /* Add this class to your '=' button */
 .o_add { grid-row: 5/6; grid-column: 4/5; }
 
+@media (max-width: 600px) {
+    .calculater{
+        height: 57rem;
+        width: 25rem;
+    }
+    .ans{
+        width: 96.5%;
+    }
+}
