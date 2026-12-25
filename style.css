@@ -8,7 +8,7 @@ body{
 }
 .container{
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     background-color: rgb(30, 8, 82);
     display: flex;
     justify-content: center;
@@ -121,10 +121,11 @@ body{
 } /* Add this class to your '=' button */
 .o_add { grid-row: 5/6; grid-column: 4/5; }
 
-@media (max-width: 600px) {
+@media (max-width: 720px) {
     .calculater{
         height: 57rem;
         width: 25rem;
+        grid-template-rows: 1.5fr repeat(4,1fr);
     }
     .ans{
         width: 96.5%;
