@@ -1,8 +1,10 @@
 let buttons=document.querySelectorAll(".b")
 let ans=document.querySelector(".ans")
 let eql=document.querySelector(".o_eql")
-let flag = 1
-let n1,o,n2,r
+let flag=1
+let p
+let final_res
+
 for (const button of buttons) {
   button.addEventListener('click', function() {
     print_ans(button.innerText)
@@ -10,76 +12,118 @@ for (const button of buttons) {
 }
 
 function print_ans(a){
-    temp=a
     if(flag==1){
-        if(temp>=0 || temp<=9){
-            if(n1==undefined){
-                ans.innerText=""
-                n1 = temp
+        if(a=='+'||a=='-'||a=='*'||a=='/'){
+            if(final_res==undefined){
+                ans.innerText+=0
+                ans.innerText+=a
             }else{
-                n1 = n1 + temp
+                ans.innerText+=a
+            }   
+            flag=0
+        }else if(a>=0 && a<=9){
+            if(final_res==undefined){
+                ans.innerText=""
+                ans.innerText+=a
+            }else{
+                ans.innerText+=a
             }
-            ans.innerText +=a
-        }else if(temp =='+'|| temp =='-'|| temp=='*'|| temp=='/'){
-            if(o==undefined){
-                if(n1==undefined){
-                    ans.innerText=""
-                    if(r==undefined){
-                        n1=0
-                    }else{
-                        n1=r
-                    }
-                    ans.innerText +=n1
-                }
-                ans.innerText +=a
-                o=temp
-                flag=2
-            }
+            flag=0
         }else{
-            ans.innerText = ""
-            reset()
+            ans.innerText=""
         }
+        p=a
     }else{
-        if(n2==undefined){
-                n2 = temp
-        }else{
-            n2 = n2 + temp
-        }
-        ans.innerText +=a
-    }
-}
+        if((a=='+'||a=='-'||a=='*'||a=='/') && (p=='+'||p=='-'||p=='*'||p=='/')){
+            ans.innerText = ans.innerText.slice(0,-1)
+            ans.innerText+=a
 
-function calculation(){
-    console.log( n1,o,n2)
-    a=Number(n1)
-    b=Number(n2)
-    let c
-    switch(o){
-        case '+':
-            c=a+b
-            ans.innerText=c
-            break
-        case '-':
-            c=a-b
-            ans.innerText=c
-            break
-        case '*':
-            c=a*b
-            ans.innerText=c
-            break
-        case '/':
-            c=a/b
-            ans.innerText=c
-            break
+        }else if(a=="CE"){
+            ans.innerText=""
+            flag=1
+        }else{
+            ans.innerText+=a
+        }
+        p=a
     }
-    r=c
-    reset()
 }
-function reset() {
-    n1 = undefined;
-    o = undefined;
-    n2 = undefined;
-    flag = 1;
+function strtoinfix(str){
+    let infix=str.split(/([+\-*/])/)
+    return infix
+}
+function infixToPosfix(infix){
+    if(infix.at(-1)==""){
+        infix.pop()
+        infix.pop()
+    }
+    function precedence(o){
+        if(o=='+'||o=='-')return 1
+        else return 2
+    }
+    let postfix=[]
+    let operater =[]
+    for(let n of infix){
+        if(n=='+'||n=='-'||n=='*'||n=='/'){
+            let flag=1
+            while(flag){
+                if(operater.length==0 || precedence(n)>precedence(operater)){
+                    operater.push(n)
+                    flag=0
+                }else{
+                    postfix.push(operater.pop())
+                }
+            }
+        }else{
+            postfix.push(n)
+        }
+    }
+    while(operater.length!=0){
+        postfix.push(operater.pop())
+    }
+    console.log("infix = ",infix,
+        "postfix = ",postfix
+    )
+    return postfix
+}
+function postfixEvolution(postfix){
+    let res=[]
+    while(postfix.length!=0){
+        n=postfix.shift()
+        if(n=='+'||n=='-'||n=='*'||n=='/'){
+            let b=Number(res.pop())
+            let a=Number(res.pop())
+            let c=0
+            switch(n){
+                case '+':
+                    c=a+b
+                    res.push(c)
+                    break
+                case '-':
+                    c=a-b
+                    res.push(c)
+                    break
+                case '*':
+                    c=a*b
+                    res.push(c)
+                    break
+                case '/':
+                    c=a/b
+                    res.push(c)
+                    break
+            }
+        }else{
+            res.push(n)
+        }
+        console.log("n = ",n,"res = ",res)
+    }
+    console.log("result = ",res)
+    return res.shift()
+}
+function calculation(){
+    let str = ans.innerText
+    final_res = postfixEvolution(infixToPosfix(strtoinfix(str)))
+    ans.innerText=final_res
+    flag=1
 }
 
 eql.addEventListener("click",function(){
